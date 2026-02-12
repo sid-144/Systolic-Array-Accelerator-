@@ -24,7 +24,8 @@ module systolic_control_unit (
         S_7     = 4'd8,
         S_8     = 4'd9,
         S_9     = 4'd10,
-        S_10    = 4'd11
+        S_10    = 4'd11,
+        S_11    = 4'd12
     } state_t;
 
     state_t state, next_state;
@@ -57,8 +58,8 @@ module systolic_control_unit (
             S_7:   next_state = S_8;
             S_8:   next_state = S_9;
             S_9:   next_state = S_10;
-            S_10:  next_state = S_IDLE;
-
+            S_10:  next_state = S_11;
+            S_11:  next_state = S_IDLE;
             default: next_state = S_IDLE;
         endcase
     end
@@ -133,6 +134,11 @@ module systolic_control_unit (
 
             S_10: begin
                 PE_valid = 16'b1000_0000_0000_0000;
+                Q_en     = 8'b0000_0000;
+                array_done = 1'b0;
+            end
+           S_11: begin
+                PE_valid = 16'b0000_0000_0000_0000;
                 Q_en     = 8'b0000_0000;
                 array_done = 1'b1;
             end
